@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#FFDD00">
+<title>바쁜 3월, 친절을 잃지 마라!</title>
+<style>
+/*
+  Look: warm MegaMGC café counter — Mega Yellow (#FFDD00), warm cream (#FFF9E6),
+  espresso ink (#231F1A), flat sticker shadows, Jua display type + Pretendard reading type.
+  Bright, cute, mobile-first single column (390×844), centered on desktop.
+*/
+:root{
+  --yellow:#FFDD00;
+  --yellow-hi:#FFEC6B;
+  --yellow-deep:#E5BC00;
+  --cream:#FFF9E6;
+  --cream-2:#FFF3CC;
+  --paper:#FFFDF7;
+  --ink:#231F1A;
+  --muted:#6B5E4A;
+  --red:#C93F2B;
+  --red-soft:#FFE7E1;
+  --green:#1E7B45;
+  --green-soft:#E3F5E8;
+  --wood:#D29A58;
+  --wood-dk:#B37B3D;
+  --shadow:0 3px 0 #231F1A;
+  --shadow-lg:0 5px 0 #231F1A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+html{background:#FFEFB0;}
+body{
+  min-height:100vh; min-height:100dvh;
+  color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  background:#FFEFB0;
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit;color:inherit;cursor:pointer;}
+button:focus-visible{outline:3px solid #2E77B5;outline-offset:2px;}
+[hidden]{display:none !important;}
+
+#app{
+  position:relative; width:100%; max-width:540px; margin:0 auto;
+  min-height:100vh; min-height:100dvh;
+  background:radial-gradient(circle at 50% 0%, #FFF9E6 0%, #FFF6D9 55%, #FFF2C4 100%);
+}
+@media (min-width:620px){
+  #app{border-left:3px solid var(--ink); border-right:3px solid var(--ink); box-shadow:0 0 60px rgba(90,60,0,.18);}
+}
+.screen{display:none;}
+.screen.active{display:block; animation:fadeUp .3s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+
+/* ---------- shared bits ---------- */
+.logo{
+  display:inline-block; font-weight:900; font-size:11px; line-height:1; letter-spacing:.06em;
+  color:var(--ink); background:var(--yellow); border:2.2px solid var(--ink); border-radius:9px;
+  padding:5px 10px 4px; transform:skewX(-6deg); box-shadow:0 2px 0 var(--ink); white-space:nowrap;
+}
+.tag{
+  display:inline-block; font-family:'Jua','Pretendard',sans-serif; font-size:12px; line-height:1.1;
+  color:var(--ink); background:var(--paper); border:2.2px solid var(--ink); border-radius:999px;
+  padding:5px 10px 4px; box-shadow:0 2px 0 var(--ink); white-space:nowrap;
+}
+.btn{
+  border:2.5px solid var(--ink); border-radius:16px; background:var(--paper);
+  font-weight:800; font-size:15px; min-height:44px; padding:10px 16px;
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  box-shadow:var(--shadow); transition:transform .08s ease, box-shadow .08s ease, background .12s ease;
+}
+.btn:active{transform:translateY(3px); box-shadow:none;}
+.btn-primary{background:var(--yellow); font-family:'Jua','Pretendard',sans-serif; font-weight:400;}
+.btn-primary:hover{background:#FFE63F;}
+.btn-xl{
+  width:100%; min-height:62px; font-size:22px; margin-top:14px;
+  border-width:3px; border-radius:18px; box-shadow:var(--shadow-lg);
+}
+.btn-xl:active{transform:translateY(4px); box-shadow:0 1px 0 var(--ink);}
+
+/* =========================================================
+   START SCREEN
+   ========================================================= */
+#screenStart{
+  padding:calc(12px + env(safe-area-inset-top)) 16px 14px;
+  min-height:100vh; min-height:100dvh;
+  flex-direction:column;
+}
+#screenStart.active{display:flex;}
+.st-top{display:flex; justify-content:center; align-items:center; gap:6px; flex-wrap:wrap;}
+.hero{width:min(100%, 372px); margin:2px auto 0;}
+.hero svg{display:block; width:100%; height:auto;}
+.hero-title{margin:0; text-align:center;}
+.title-top{
+  display:block; font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:24px; line-height:1.1; color:var(--ink); letter-spacing:-.01em;
+}
+.title-main{
+  display:block; margin-top:3px; font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:clamp(31px, 9.6vw, 39px); line-height:1.12; color:var(--ink); letter-spacing:-.02em;
+  word-break:keep-all;
+}
+.title-main em{
+  font-style:normal; display:inline-block; background:var(--yellow);
+  padding:0 9px 2px; border-radius:12px; box-shadow:0 3px 0 var(--ink);
+  transform:rotate(-1.5deg); margin-right:1px;
+}
+.hero-sub{
+  margin:8px 0 0; text-align:center; font-size:14px; font-weight:800; color:var(--muted);
+  letter-spacing:-.01em; word-break:keep-all;
+}
+.pills{display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin-top:10px;}
+.pill{
+  font-size:12px; font-weight:800; color:var(--ink); background:var(--paper);
+  border:2px solid var(--ink); border-radius:999px; padding:5px 10px; line-height:1.15;
+  box-shadow:0 2px 0 var(--ink); white-space:nowrap;
+}
+.rules{
+  margin-top:12px; background:var(--paper); border:2.5px solid var(--ink); border-radius:18px;
+  box-shadow:var(--shadow); padding:10px 12px; display:flex; flex-direction:column; gap:7px;
+}
+.rule{display:flex; align-items:flex-start; gap:9px; font-size:13.5px; font-weight:700; line-height:1.4; word-break:keep-all;}
+.rule .num{
+  flex:0 0 24px; width:24px; height:24px; border-radius:50%; background:var(--yellow);
+  border:2px solid var(--ink); display:grid; place-items:center;
+  font-family:'Jua','Pretendard',sans-serif; font-size:13px; line-height:1; margin-top:0;
+}
+.rule mark{background:var(--yellow-hi); color:var(--ink); font-weight:900; padding:0 3px; border-radius:4px;}
+.btn-start{
+  margin-top:14px; width:100%; min-height:76px; border:3px solid var(--ink); border-radius:20px;
+  background:linear-gradient(180deg,#FFE84A 0%, #FFDD00 55%, #FFD000 100%);
+  box-shadow:0 6px 0 var(--ink); display:flex; align-items:center; justify-content:center; gap:12px;
+  padding:10px 16px; transition:transform .08s ease, box-shadow .08s ease;
+}
+.btn-start:active{transform:translateY(4px); box-shadow:0 2px 0 var(--ink);}
+.btn-start svg{width:46px; height:46px; flex:0 0 46px; display:block;}
+.btn-start .bt{display:flex; flex-direction:column; align-items:flex-start; gap:1px; text-align:left;}
+.btn-start .bt b{font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:26px; line-height:1.05; letter-spacing:-.01em;}
+.btn-start .bt span{font-size:12.5px; font-weight:800; color:#4B3E10;}
+.foot{margin:10px 0 0; text-align:center; font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.45; word-break:keep-all;}
+.foot.best{
+  display:inline-block; margin:8px auto 0; padding:4px 12px; border-radius:999px;
+  background:var(--paper); border:2px solid var(--ink); font-size:12.5px; color:var(--ink);
+  box-shadow:0 2px 0 var(--ink); font-weight:800;
+}
+.foot.best b{font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:14px;}
+#startBestWrap{text-align:center;}
+
+/* =========================================================
+   GAME SCREEN
+   ========================================================= */
+#screenGame{padding:0 12px calc(16px + env(safe-area-inset-bottom));}
+.hud{
+  position:sticky; top:0; z-index:30;
+  padding:calc(8px + env(safe-area-inset-top)) 0 8px; margin:0 -12px 0;
+  padding-left:12px; padding-right:12px;
+  background:linear-gradient(to bottom, rgba(255,247,222,.99) 84%, rgba(255,247,222,0));
+}
+.hud-inner{
+  background:var(--paper); border:2.5px solid var(--ink); border-radius:16px;
+  box-shadow:var(--shadow); padding:8px 10px; display:flex; flex-direction:column; gap:7px;
+}
+.hud-top{display:flex; align-items:center; gap:6px; min-width:0;}
+.hud-top .logo{font-size:10px; padding:4px 8px 3px; border-width:2px;}
+.round-chip{
+  font-family:'Jua','Pretendard',sans-serif; font-size:14.5px; line-height:1;
+  background:var(--cream); border:2px solid var(--ink); border-radius:9px;
+  padding:5px 8px 4px; white-space:nowrap;
+}
+.round-chip b{color:#B3321F;}
+.timer{
+  margin-left:auto; display:flex; align-items:center; justify-content:center; gap:3px;
+  min-width:72px; background:var(--yellow); border:2px solid var(--ink); border-radius:999px;
+  padding:3px 9px 3px 6px; transition:background .2s ease, border-color .2s ease, color .2s ease;
+}
+.timer svg{width:17px; height:17px; display:block;}
+.timer-num{font-family:'JetBrains Mono','Pretendard',monospace; font-weight:800; font-size:16px; min-width:19px; text-align:right; line-height:1.1;}
+.timer-sec{font-size:11px; font-weight:800; line-height:1;}
+.timer.low{background:var(--red-soft); border-color:var(--red); color:var(--red); animation:pulsePill .55s ease-in-out infinite alternate;}
+@keyframes pulsePill{from{transform:scale(1);} to{transform:scale(1.05);}}
+.time-track{height:8px; border-radius:999px; background:#EFE3BE; border:1.6px solid var(--ink); overflow:hidden;}
+.time-track i{display:block; height:100%; width:100%; background:var(--yellow); border-right:1.5px solid var(--ink); transition:width .1s linear, background .2s ease;}
+.time-track.low i{background:#F2684A;}
+.hud-bottom{display:flex; align-items:center; gap:8px; min-width:0;}
+.stamps{display:flex; gap:4px; flex:0 0 auto;}
+.stamp{
+  width:23px; height:23px; border-radius:50%; border:2px dashed #B9AC8E; background:var(--cream);
+  display:grid; place-items:center; font-size:10px; font-weight:800; color:#B9AC8E; line-height:1;
+}
+.stamp.current{border-style:solid; border-color:var(--ink); color:var(--ink); box-shadow:0 0 0 2px var(--yellow);}
+.stamp.done{padding:0; border:none;}
+.stamp.miss{padding:0; border:none; background:#F0E8D5; box-shadow:inset 0 0 0 2px #D9CFB8;}
+.stamp svg{width:100%; height:100%; display:block;}
+.stamp.miss .miss-dash{font-size:12px; color:#A79B82; line-height:1;}
+.stamp.pop{animation:stampPop .42s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes stampPop{0%{transform:scale(.4) rotate(-18deg);} 100%{transform:scale(1) rotate(0);}}
+.gauge{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px;}
+.gauge-label{display:flex; justify-content:space-between; align-items:baseline; font-size:10px; font-weight:800; color:var(--muted); line-height:1;}
+.gauge-label b{font-family:'JetBrains Mono','Pretendard',monospace; font-size:10.5px; color:var(--ink);}
+.gauge-bar{height:12px; border:2px solid var(--ink); border-radius:999px; background:var(--cream); overflow:hidden;}
+.gauge-bar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#FFDD00,#FF9F43); border-right:2px solid var(--ink); border-radius:999px 0 0 999px; transition:width .45s cubic-bezier(.34,1.56,.64,1);}
+
+.play{display:flex; flex-direction:column; gap:10px; padding-top:8px; min-width:0;}
+.scene{
+  position:relative; overflow:hidden;
+  background:linear-gradient(180deg,#FFF3C8 0%, #FFEBA8 100%);
+  border:2.5px solid var(--ink); border-radius:22px; box-shadow:var(--shadow);
+  padding:12px 12px 0;
+}
+.scene::before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background-image:radial-gradient(rgba(205,148,40,.20) 1.6px, transparent 1.7px);
+  background-size:16px 16px; opacity:.8;
+}
+.speech{
+  position:relative; z-index:2; background:var(--paper); border:2.5px solid var(--ink);
+  border-radius:16px; padding:8px 11px 9px; box-shadow:0 3px 0 rgba(35,31,26,.16);
+  animation:fadeUp .25s ease both;
+}
+.who{
+  display:inline-block; font-family:'Jua','Pretendard',sans-serif; font-size:12.5px; line-height:1.15;
+  color:#6B4E00; background:var(--yellow); border:1.8px solid var(--ink); border-radius:8px;
+  padding:3px 7px 2px; margin-bottom:4px;
+}
+.speech p{margin:0; font-size:15.5px; font-weight:800; line-height:1.38; letter-spacing:-.01em; word-break:keep-all;}
+.speech::after{
+  content:''; position:absolute; left:50%; bottom:-9px; width:15px; height:15px;
+  background:var(--paper); border-right:2.5px solid var(--ink); border-bottom:2.5px solid var(--ink);
+  transform:translateX(-50%) rotate(45deg); border-bottom-right-radius:3px;
+}
+.stage{position:relative; z-index:1; height:186px; margin-top:8px; display:flex; justify-content:center; align-items:flex-end;}
+.avatar{height:186px; display:flex; align-items:flex-end; justify-content:center;}
+.avatar svg{height:100%; width:auto; max-width:100%; display:block;}
+.avatar svg .spark{animation:twinkle .8s ease-in-out infinite alternate;}
+@keyframes twinkle{from{opacity:.55; transform:scale(.94);} to{opacity:1; transform:scale(1.04);}}
+.avatar.pop svg{animation:popIn .34s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes popIn{0%{transform:scale(.93) translateY(4px); opacity:.4;} 100%{transform:scale(1) translateY(0); opacity:1;}}
+.prop{
+  position:absolute; right:8px; bottom:42px; z-index:3; width:54px; height:54px;
+  background:var(--paper); border:2.2px solid var(--ink); border-radius:14px;
+  box-shadow:0 2px 0 var(--ink); padding:5px; transform:rotate(4deg);
+}
+.prop svg{width:100%; height:100%; display:block;}
+.counter{
+  position:absolute; left:-2px; right:-2px; bottom:-2px; height:34px; z-index:2;
+  background:linear-gradient(180deg,#E4B173 0%, #CB9050 100%);
+  border-top:2.5px solid var(--ink);
+  display:flex; align-items:center; justify-content:center; gap:6px; overflow:hidden;
+}
+.counter span{font-family:'Jua','Pretendard',sans-serif; font-size:12px; letter-spacing:.18em; color:#5B3A1A; line-height:1;}
+.counter i{width:5px; height:5px; border-radius:50%; background:#5B3A1A; opacity:.35; display:block;}
+
+.ask{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px;}
+.ask-q{margin:0; font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:19px; letter-spacing:-.01em; line-height:1.15;}
+.ask-sub{font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap;}
+
+.options{display:flex; flex-direction:column; gap:8px;}
+.opt{
+  width:100%; min-height:56px; display:flex; align-items:center; gap:10px; text-align:left;
+  background:var(--paper); border:2.5px solid var(--ink); border-radius:16px; box-shadow:var(--shadow);
+  padding:9px 12px 9px 10px; font-size:14.5px; font-weight:700; line-height:1.36; letter-spacing:-.01em;
+  word-break:keep-all; transition:transform .07s ease, box-shadow .07s ease, background .12s ease;
+}
+.opt:hover{background:#FFF7D2;}
+.opt:active{transform:translateY(3px); box-shadow:none;}
+.opt-num{
+  flex:0 0 27px; width:27px; height:27px; border-radius:50%; background:var(--yellow);
+  border:2px solid var(--ink); display:grid; place-items:center;
+  font-family:'Jua','Pretendard',sans-serif; font-size:14px; line-height:1;
+}
+.opt-txt{flex:1 1 auto; min-width:0;}
+
+/* feedback */
+.feedback{
+  background:var(--paper); border:2.5px solid var(--ink); border-radius:18px; box-shadow:var(--shadow);
+  padding:12px; display:flex; flex-direction:column; gap:9px; animation:fadeUp .26s ease both;
+}
+.fb-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.fb-badge{
+  display:inline-flex; align-items:center; gap:6px; font-family:'Jua','Pretendard',sans-serif;
+  font-size:16px; line-height:1.1; border:2px solid var(--ink); border-radius:999px; padding:5px 11px 4px;
+}
+.fb-badge svg{width:16px; height:16px; display:block;}
+.fb-badge.ok{background:var(--green-soft); color:var(--green);}
+.fb-badge.miss{background:var(--red-soft); color:#A8321F;}
+.fb-note{margin-left:auto; font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap;}
+.fb-picked{margin:0; font-size:12.5px; font-weight:700; color:var(--muted); line-height:1.4; word-break:keep-all;}
+.fb-picked b{
+  display:inline-block; font-size:10.5px; font-weight:900; color:#A8321F; background:var(--red-soft);
+  border:1.5px solid #E6A79A; border-radius:6px; padding:1px 5px; margin-right:5px; transform:translateY(-1px);
+}
+.fb-best{background:#E9F7EE; border:2px solid var(--green); border-radius:12px; padding:8px 10px;}
+.fb-tag{
+  display:inline-block; font-size:10.5px; font-weight:900; letter-spacing:.02em; line-height:1.2;
+  background:var(--green); color:#fff; border-radius:6px; padding:2px 6px; margin-bottom:4px;
+}
+.fb-best p{margin:0; font-size:14.5px; font-weight:800; line-height:1.42; word-break:keep-all;}
+.fb-why{background:var(--cream); border:2px solid #E4D5A8; border-radius:12px; padding:8px 10px;}
+.fb-why-tag{
+  display:inline-block; font-size:10.5px; font-weight:900; line-height:1.2;
+  background:var(--yellow); color:var(--ink); border:1.5px solid var(--ink); border-radius:6px;
+  padding:2px 6px; margin-bottom:4px;
+}
+.fb-why p{margin:0; font-size:13px; font-weight:700; color:#4A4030; line-height:1.44; word-break:keep-all;}
+.btn-next{width:100%; min-height:52px; font-size:19px; margin-top:2px;}
+
+/* =========================================================
+   RESULT SCREEN
+   ========================================================= */
+#screenResult{padding:calc(12px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));}
+.res-top{display:flex; justify-content:center; align-items:center; gap:6px; flex-wrap:wrap;}
+.medal{position:relative; width:168px; height:168px; margin:10px auto 0;}
+.medal svg{width:100%; height:100%; display:block;}
+.medal-score{
+  position:absolute; left:0; right:0; top:44%; transform:translateY(-50%);
+  display:flex; align-items:baseline; justify-content:center; gap:2px; pointer-events:none;
+}
+.medal-score b{font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:46px; line-height:1; color:var(--ink);}
+.medal-score span{font-size:14px; font-weight:900; color:var(--ink);}
+.res-cap{margin:5px 0 0; text-align:center; font-size:12px; font-weight:900; color:var(--muted); letter-spacing:.1em;}
+.res-rank{margin:2px 0 0; text-align:center; font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:30px; line-height:1.15; letter-spacing:-.01em;}
+.res-line{margin:6px 0 0; text-align:center; font-size:13.5px; font-weight:700; color:#4A4030; line-height:1.42; word-break:keep-all;}
+.res-best{margin:5px 0 0; text-align:center; font-size:12px; font-weight:800; color:var(--muted);}
+.card{
+  background:var(--paper); border:2.5px solid var(--ink); border-radius:18px; box-shadow:var(--shadow);
+  padding:11px 12px;
+}
+.sum-card{margin-top:12px;}
+.card-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px;}
+.card-head h2{margin:0; font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:17px;}
+.card-head span{font-family:'Jua','Pretendard',sans-serif; font-size:15px; color:#8A6A00;}
+.sum-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:7px;}
+.sum-cell{
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  background:var(--cream); border:2px solid #E4D5A8; border-radius:12px; padding:8px 4px 6px;
+}
+.sum-cell.done{background:#FFF6C7; border-color:var(--ink);}
+.sum-ico{width:30px; height:30px; display:block;}
+.sum-ico svg{width:100%; height:100%; display:block;}
+.sum-label{font-size:11px; font-weight:800; line-height:1.15; text-align:center; word-break:keep-all;}
+.sec-title{margin:16px 2px 8px; font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:19px; line-height:1.15;}
+.review-list{display:flex; flex-direction:column; gap:9px;}
+.rev-card{background:var(--paper); border:2.5px solid var(--ink); border-radius:16px; box-shadow:var(--shadow); padding:10px 12px;}
+.rev-top{display:flex; align-items:center; gap:6px; margin-bottom:5px;}
+.rev-num{font-family:'Jua','Pretendard',sans-serif; font-size:12.5px; line-height:1.2; background:var(--ink); color:var(--yellow); border-radius:7px; padding:3px 7px 2px;}
+.rev-tag{font-family:'Jua','Pretendard',sans-serif; font-size:12.5px; color:#7A5A00; line-height:1.2;}
+.rev-quote{margin:0 0 6px; font-size:13.5px; font-weight:800; line-height:1.4; word-break:keep-all;}
+.rev-best{background:#E9F7EE; border:2px solid var(--green); border-radius:11px; padding:7px 9px;}
+.rev-best span{display:inline-block; font-size:10.5px; font-weight:900; line-height:1.2; background:var(--green); color:#fff; border-radius:6px; padding:2px 6px; margin-bottom:3px;}
+.rev-best p{margin:0; font-size:13.5px; font-weight:800; line-height:1.4; word-break:keep-all;}
+.rev-why{margin:6px 2px 0; font-size:12.5px; font-weight:700; color:#4A4030; line-height:1.42; word-break:keep-all;}
+.rev-perfect{
+  background:var(--paper); border:2.5px solid var(--ink); border-radius:16px; box-shadow:var(--shadow);
+  padding:14px 12px; text-align:center; font-size:13.5px; font-weight:800; line-height:1.45; word-break:keep-all;
+}
+.rev-perfect b{font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:18px; display:block; margin-bottom:3px;}
+.btn-text{
+  display:block; margin:10px auto 0; background:none; border:none; padding:8px 12px;
+  font-size:13px; font-weight:800; color:var(--muted); text-decoration:underline;
+}
+
+@media (max-width:365px){
+  .stamp{width:20px; height:20px;}
+  .stamps{gap:3px;}
+  .hud-top .logo{font-size:9px; padding:3px 6px 2px;}
+  .round-chip{font-size:13px; padding:4px 7px 3px;}
+  .timer{min-width:64px; padding:3px 7px 3px 5px;}
+  .opt{font-size:13.5px; padding:8px 10px 8px 8px; gap:8px;}
+  .speech p{font-size:14.5px;}
+  .stage, .avatar{height:168px;}
+  .hero{width:min(100%, 320px);}
+}
+@media (min-width:860px){
+  #screenStart{padding-left:28px; padding-right:28px; padding-top:20px;}
+  #screenStart.active{justify-content:center;}
+  .hero{width:min(100%, 400px);}
+  .title-main{font-size:42px;}
+  .title-top{font-size:27px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important;}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== START ===================== -->
+  <section class="screen active" id="screenStart" aria-label="시작 화면">
+    <div class="st-top">
+      <span class="logo">MEGA MGC COFFEE</span>
+      <span class="tag">3월 친절 응대 미니게임</span>
+    </div>
+
+    <div class="hero" aria-hidden="false">
+      <svg viewBox="0 0 344 212" role="img" aria-label="메가 옐로 모자를 쓴 바리스타 캐릭터가 카운터에서 웃으며 손님을 맞이하는 그림">
+        <circle cx="172" cy="104" r="92" fill="#FFF0A6"/>
+        <circle cx="172" cy="104" r="92" fill="none" stroke="#FFD400" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round"/>
+        <path d="M46 44 l4.5 10 10 4.5 -10 4.5 -4.5 10 -4.5 -10 -10 -4.5 10 -4.5z" fill="#FFDD00" stroke="#231F1A" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M302 42 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5z" fill="#FFFFFF" stroke="#231F1A" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M308 116 l3 6.5 6.5 3 -6.5 3 -3 6.5 -3 -6.5 -6.5 -3 6.5 -3z" fill="#FFDD00" stroke="#231F1A" stroke-width="2.6" stroke-linejoin="round"/>
+
+        <g transform="rotate(-8 66 96)">
+          <rect x="38" y="66" width="58" height="66" rx="10" fill="#FFFFFF" stroke="#231F1A" stroke-width="3.5"/>
+          <path d="M38 78 a12 12 0 0 1 12 -12 h34 a12 12 0 0 1 12 12 v10 h-58z" fill="#FFDD00" stroke="#231F1A" stroke-width="3.5" stroke-linejoin="round"/>
+          <line x1="52" y1="58" x2="52" y2="70" stroke="#231F1A" stroke-width="4" stroke-linecap="round"/>
+          <line x1="82" y1="58" x2="82" y2="70" stroke="#231F1A" stroke-width="4" stroke-linecap="round"/>
+          <text x="67" y="116" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="27" fill="#231F1A">3월</text>
+        </g>
+
+        <g>
+          <g transform="rotate(-20 250 158)">
+            <rect x="246" y="126" width="18" height="42" rx="9" fill="#FFE2C6" stroke="#231F1A" stroke-width="4"/>
+          </g>
+          <path d="M96 214 Q96 160 140 150 Q172 143 204 150 Q248 160 248 214 Z" fill="#FFDD00" stroke="#231F1A" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M142 152 L154 214 M202 152 L190 214" stroke="#231F1A" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="172" cy="184" r="13" fill="#FFF9E6" stroke="#231F1A" stroke-width="3.5"/>
+          <path d="M166 184 h12 M172 178 v12" stroke="#231F1A" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="128" cy="96" r="9" fill="#FFE2C6" stroke="#231F1A" stroke-width="4"/>
+          <circle cx="216" cy="96" r="9" fill="#FFE2C6" stroke="#231F1A" stroke-width="4"/>
+          <ellipse cx="172" cy="92" rx="44" ry="44" fill="#FFE2C6" stroke="#231F1A" stroke-width="4.5"/>
+          <path d="M128 86 Q130 52 172 50 Q214 52 216 86 Q196 72 172 72 Q148 72 128 86 Z" fill="#4B2E1A" stroke="#231F1A" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M130 72 Q132 40 172 38 Q212 40 214 72 Z" fill="#FFDD00" stroke="#231F1A" stroke-width="4.5" stroke-linejoin="round"/>
+          <rect x="126" y="66" width="92" height="16" rx="8" fill="#FFDD00" stroke="#231F1A" stroke-width="4.5"/>
+          <text x="172" y="63" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="13" fill="#231F1A" letter-spacing="1">MEGA</text>
+          <circle cx="156" cy="96" r="5.4" fill="#231F1A"/><circle cx="158" cy="93.6" r="1.9" fill="#fff"/>
+          <circle cx="188" cy="96" r="5.4" fill="#231F1A"/><circle cx="190" cy="93.6" r="1.9" fill="#fff"/>
+          <ellipse cx="145" cy="110" rx="8" ry="5" fill="#FF8E8E" opacity=".55"/>
+          <ellipse cx="199" cy="110" rx="8" ry="5" fill="#FF8E8E" opacity=".55"/>
+          <path d="M158 110 Q172 129 186 110 Q172 116 158 110 Z" fill="#8E2E28" stroke="#231F1A" stroke-width="4.5" stroke-linejoin="round"/>
+        </g>
+
+        <g transform="translate(252 136)">
+          <path d="M6 12 h28 l-4 26 a5 5 0 0 1 -5 4 h-10 a5 5 0 0 1 -5 -4z" fill="#FFFFFF" stroke="#231F1A" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="7" y="19" width="26" height="9" fill="#FFDD00" stroke="#231F1A" stroke-width="3"/>
+          <path d="M14 4 q4 -5 0 -10 M26 6 q4 -5 0 -10" fill="none" stroke="#231F1A" stroke-width="3.2" stroke-linecap="round"/>
+        </g>
+
+        <rect x="16" y="176" width="312" height="34" rx="12" fill="#FFFDF7" stroke="#231F1A" stroke-width="4.5"/>
+        <rect x="24" y="185" width="296" height="5" rx="2.5" fill="#FFDD00"/>
+        <text x="172" y="202" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="12" fill="#231F1A" letter-spacing="2.5">MEGA MGC COFFEE</text>
+      </svg>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="title-top">바쁜 3월,</span>
+      <span class="title-main"><em>친절</em>을 잃지 마라!</span>
+    </h1>
+    <p class="hero-sub">개강 피크타임 · 친절 응대 6가지 미션</p>
+
+    <div class="pills" aria-label="게임 정보">
+      <span class="pill">6가지 상황</span>
+      <span class="pill">상황당 15초</span>
+      <span class="pill">4지선다</span>
+    </div>
+
+    <div class="rules">
+      <div class="rule"><span class="num">1</span><span>손님 말에 <mark>공감부터</mark>! 4가지 응대 중 가장 친절한 한 가지를 고르세요.</span></div>
+      <div class="rule"><span class="num">2</span><span>상황마다 <mark>15초</mark>! 시간이 지나도 괜찮아요. 놓친 답은 복습 카드로 알려드려요.</span></div>
+      <div class="rule"><span class="num">3</span><span>정답을 맞히면 <mark>친절 도장</mark>이 쾅! 6가지 도장을 모두 모아 보세요.</span></div>
+    </div>
+
+    <button class="btn-start" id="btnStart" type="button">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="#231F1A"/>
+        <path d="M19 14.5 L34 24 L19 33.5 Z" fill="#FFDD00" stroke="#FFDD00" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <span class="bt"><b>친절 미션 시작</b><span>6가지 상황 도전하기 ▶</span></span>
+    </button>
+
+    <div id="startBestWrap"><p class="foot best" id="startBest" hidden></p></div>
+    <p class="foot">※ 실제 매장에서 자주 만나는 6가지 상황을 담은 교육용 예시예요.<br>메가MGC커피 교육2팀 · 3월 친절 응대 미니게임</p>
+  </section>
+
+  <!-- ===================== GAME ===================== -->
+  <section class="screen" id="screenGame" aria-label="친절 응대 미션">
+    <header class="hud" id="hud">
+      <div class="hud-inner">
+        <div class="hud-top">
+          <span class="logo">MEGA MGC COFFEE</span>
+          <span class="round-chip">상황 <b id="roundNow">1</b> / 6</span>
+          <div class="timer" id="timerBox" aria-label="남은 시간">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="13" r="8.5" fill="#FFFDF7" stroke="#231F1A" stroke-width="2.4"/>
+              <path d="M12 8.6 v4.8 l3.2 2.1" fill="none" stroke="#231F1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.5 2.2 h5" stroke="#231F1A" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <span class="timer-num" id="timerNum">15</span><span class="timer-sec">초</span>
+          </div>
+        </div>
+        <div class="time-track" id="timeTrack"><i id="timeFill"></i></div>
+        <div class="hud-bottom">
+          <div class="stamps" id="stamps" aria-label="친절 도장 진행"></div>
+          <div class="gauge">
+            <div class="gauge-label"><span>친절 게이지</span><b id="gaugeNum">0 / 6</b></div>
+            <div class="gauge-bar"><i id="gaugeFill"></i></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="play">
+      <div class="scene" id="scene">
+        <div class="prop" id="prop" aria-hidden="true"></div>
+        <div class="speech" id="speech">
+          <span class="who" id="who">손님</span>
+          <p id="line"></p>
+        </div>
+        <div class="stage">
+          <div class="avatar" id="avatar"></div>
+          <div class="counter" aria-hidden="true"><i></i><i></i><i></i><span>MEGA</span><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div class="ask" id="ask">
+        <h1 class="ask-q">어떻게 응대할까요?</h1>
+        <span class="ask-sub">가장 친절한 한 가지를 콕!</span>
+      </div>
+
+      <div class="options" id="options"></div>
+
+      <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+    </main>
+  </section>
+
+  <!-- ===================== RESULT ===================== -->
+  <section class="screen" id="screenResult" aria-label="결과">
+    <div class="res-top">
+      <span class="logo">MEGA MGC COFFEE</span>
+      <span class="tag">친절 미션 완료</span>
+    </div>
+
+    <div class="medal">
+      <svg viewBox="0 0 168 168" aria-hidden="true">
+        <path d="M56 116 L42 154 L64 144 L74 162 L86 124 Z" fill="#FF8E7A" stroke="#231F1A" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M112 116 L126 154 L104 144 L94 162 L82 124 Z" fill="#FF8E7A" stroke="#231F1A" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="84" cy="78" r="60" fill="#FFDD00" stroke="#231F1A" stroke-width="5"/>
+        <circle cx="84" cy="78" r="47" fill="#FFF9E6" stroke="#231F1A" stroke-width="3.6" stroke-dasharray="2 8" stroke-linecap="round"/>
+        <path d="M26 46 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#FFFFFF" stroke="#231F1A" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M144 96 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFFFFF" stroke="#231F1A" stroke-width="2.6" stroke-linejoin="round"/>
+      </svg>
+      <div class="medal-score"><b id="resScore">100</b><span>점</span></div>
+    </div>
+
+    <p class="res-cap">친절 지수</p>
+    <h1 class="res-rank" id="resRank">친절왕 바리스타</h1>
+    <p class="res-line" id="resLine"></p>
+    <p class="res-best" id="resBest"></p>
+
+    <div class="card sum-card">
+      <div class="card-head"><h2>오늘의 도장</h2><span id="resStampCount">6 / 6</span></div>
+      <div class="sum-grid" id="sumGrid"></div>
+    </div>
+
+    <h2 class="sec-title" id="reviewTitle">오답 복습 카드</h2>
+    <div class="review-list" id="reviewList"></div>
+
+    <button class="btn btn-primary btn-xl" id="btnRetry" type="button">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M19 12a7 7 0 1 1 -2.05 -4.95" fill="none" stroke="#231F1A" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M19 4v4.5h-4.5" fill="none" stroke="#231F1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      다시 하기
+    </button>
+    <button class="btn-text" id="btnHome" type="button">처음 화면으로</button>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var PER_Q = 15;               // seconds per situation
+  var TOTAL_Q = 6;
+  var BEST_KEY = 'march-kindness-cs:best';
+  var INK = '#231F1A';
+
+  /* ---------------- scenarios ---------------- */
+  var QUIZ = [
+    {
+      label: '키오스크', who: '어르신 손님', avatar: 'elder', startMood: 'worried', prop: 'kiosk',
+      line: '저기요, 이거 화면을 어디 눌러야 하는지 모르겠네…',
+      options: [
+        { t: '어르신, 제가 옆에서 도와드릴게요. 포스로 바로 주문해 드릴게요! 어떤 음료 드실지 말씀해 주세요.', ok: true },
+        { t: '저기 위에 큰 화면 누르시면 돼요.', ok: false },
+        { t: '지금 바빠서요. 뒤에 분 먼저 도와드릴게요.', ok: false },
+        { t: '천천히 읽어보시면 화면에 다 나와요.', ok: false }
+      ],
+      best: '어르신, 제가 옆에서 도와드릴게요. 포스로 바로 주문해 드릴게요! 어떤 음료 드실지 말씀해 주세요.',
+      why: '키오스크가 낯선 손님께는 가까이 다가가 눈을 맞추고, 포스 주문으로 편하게 도와드리는 것이 가장 친절한 응대예요.'
+    },
+    {
+      label: '맛 문의', who: '단골 손님', avatar: 'taste', startMood: 'neutral', prop: 'cup',
+      line: '아메리카노가 평소랑 맛이 좀 다른 것 같아요.',
+      options: [
+        { t: '불편하셨겠어요, 죄송합니다. 샷 양과 시럽, 원두 상태를 확인해 보고 바로 새로 만들어 드릴게요.', ok: true },
+        { t: '레시피대로 똑같이 만들었는데요?', ok: false },
+        { t: '오늘 컨디션에 따라 다르게 느끼실 수 있어요.', ok: false },
+        { t: '네, 다음에 더 신경 쓸게요.', ok: false }
+      ],
+      best: '불편하셨겠어요, 죄송합니다. 샷 양과 시럽, 원두 상태를 확인해 보고 바로 새로 만들어 드릴게요.',
+      why: '먼저 공감과 사과를 전한 뒤, 샷·시럽·원두를 확인하고 새로 제조해 드려야 손님의 신뢰를 지킬 수 있어요.'
+    },
+    {
+      label: '맛 조절', who: '손님', avatar: 'bitter', startMood: 'upset', prop: 'cup',
+      line: '이거 오늘 맛이 왜 이래요? 너무 써서 못 마시겠어요.',
+      options: [
+        { t: '많이 불편하셨겠어요. 어떤 맛을 원하시는지 여쭤보고, 덜 쓰게 조절해서 새로 만들어 드릴게요.', ok: true },
+        { t: '원래 저희 커피가 좀 진한 편이에요.', ok: false },
+        { t: '시럽을 추가 안 하셔서 그렇게 느끼신 거예요.', ok: false },
+        { t: '이미 드신 거라서 교환은 어려워요.', ok: false }
+      ],
+      best: '많이 불편하셨겠어요. 어떤 맛을 원하시는지 여쭤보고, 덜 쓰게 조절해서 새로 만들어 드릴게요.',
+      why: '손님의 기호를 먼저 확인하고, 취향에 맞게 조절하거나 다시 만들어 드리는 것이 최선의 응대예요.'
+    },
+    {
+      label: '대기 안내', who: '초조한 손님', avatar: 'waiting', startMood: 'anxious', prop: 'clock',
+      line: '(시계를 보며) 아, 주문한 지 꽤 됐는데 아직 멀었나요?',
+      options: [
+        { t: '오래 기다리셨죠, 죄송합니다. 지금 세 번째 순서라서 한 2분 정도 더 걸릴 것 같아요!', ok: true },
+        { t: '앞에 주문이 밀려서요, 조금만 기다리세요.', ok: false },
+        { t: '곧 나와요.', ok: false },
+        { t: '개강 시즌이라 원래 이맘때는 다 이래요.', ok: false }
+      ],
+      best: '오래 기다리셨죠, 죄송합니다. 지금 세 번째 순서라서 한 2분 정도 더 걸릴 것 같아요!',
+      why: '오래 기다린 마음에 먼저 사과하고, 눈을 맞추며 현재 순서와 예상 시간을 알려드리면 손님의 마음이 한결 놓여요.'
+    },
+    {
+      label: '주문 변경', who: '급한 학생 손님', avatar: 'change', startMood: 'flustered', prop: 'swap',
+      line: '앗, 죄송해요! 아아 말고 따뜻한 걸로 바꿀 수 있을까요?',
+      options: [
+        { t: '아니에요, 괜찮아요! 따뜻한 아메리카노로 바꿔 드릴게요. 아메리카노 한 잔, 따뜻한 걸로 확인했습니다!', ok: true },
+        { t: '결제 전에 정확히 말씀해 주셔야죠.', ok: false },
+        { t: '이미 주문이 들어가서 안 돼요.', ok: false },
+        { t: '…(당황한 채 아무 말 없이 서 있다)', ok: false }
+      ],
+      best: '아니에요, 괜찮아요! 따뜻한 아메리카노로 바꿔 드릴게요. 아메리카노 한 잔, 따뜻한 걸로 확인했습니다!',
+      why: '웃으며 주문 내역을 복창해 확인하고 바로 바꿔 드리면, 손님도 편안하게 주문을 마칠 수 있어요.'
+    },
+    {
+      label: '텀블러·쿠폰', who: '텀블러 손님', avatar: 'tumbler', startMood: 'confused', prop: 'tumbler',
+      line: '텀블러 쓰는데 쿠폰은 어디서 눌러야 해요?',
+      options: [
+        { t: '제가 옆에서 알려드릴게요! 텀블러 할인 먼저 누르시고, 그다음 쿠폰함에서 쓰실 쿠폰을 골라 주세요.', ok: true },
+        { t: '저쪽 화면 아래에 조그만 버튼 있어요.', ok: false },
+        { t: '앱 안내 보시면 다 나와 있어요.', ok: false },
+        { t: '일단 결제하시고 다음에 쓰세요.', ok: false }
+      ],
+      best: '제가 옆에서 알려드릴게요! 텀블러 할인 먼저 누르시고, 그다음 쿠폰함에서 쓰실 쿠폰을 골라 주세요.',
+      why: '멀리서 손짓하지 말고 가까이 가서 적용 순서를 하나씩 차분히 안내하고, 잘 눌러졌는지 확인해 드려요.'
+    }
+  ];
+
+  /* ---------------- characters (inline SVG) ---------------- */
+  var CHARS = {
+    elder:   { skin: '#FFE2C6', shirt: '#C9A66B', hair: '#DCD7CE', label: '어르신 손님' },
+    taste:   { skin: '#FFE4CC', shirt: '#F08C8C', hair: '#6B4226', label: '단골 손님' },
+    bitter:  { skin: '#FFE2C6', shirt: '#5B8AC4', hair: '#2B2320', label: '손님' },
+    waiting: { skin: '#FFE6D0', shirt: '#6B9EE0', hair: '#2B2320', label: '초조한 손님' },
+    change:  { skin: '#FFE6D0', shirt: '#F5A8C2', hair: '#7B4A2C', label: '급한 학생 손님' },
+    tumbler: { skin: '#FFE4CC', shirt: '#A6CC95', hair: '#3A2B21', label: '텀블러 손님' }
+  };
+
+  function hairFor(id, c) {
+    var W = 4.2;
+    if (id === 'elder') {
+      return '<circle cx="120" cy="34" r="15" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="' + W + '"/>' +
+        '<circle cx="78" cy="72" r="12" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="' + W + '"/>' +
+        '<circle cx="162" cy="72" r="12" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="' + W + '"/>' +
+        '<path d="M76 90 Q72 42 120 40 Q168 42 164 90 Q150 66 120 66 Q90 66 76 90 Z" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="' + W + '" stroke-linejoin="round"/>';
+    }
+    if (id === 'taste') {
+      return '<path d="M72 92 Q68 38 120 36 Q172 38 168 92 L168 116 Q166 128 152 126 L150 94 Q144 68 120 68 Q96 68 90 94 L88 126 Q74 128 72 116 Z" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="' + W + '" stroke-linejoin="round"/>' +
+        '<path d="M98 60 Q112 50 132 52" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>';
+    }
+    if (id === 'bitter') {
+      return '<path d="M76 84 Q74 40 120 38 L129 29 L132 40 Q166 44 165 84 Q152 62 120 62 Q88 62 76 84 Z" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="' + W + '" stroke-linejoin="round"/>';
+    }
+    if (id === 'waiting') {
+      return '<path d="M74 80 Q74 42 120 40 Q166 42 166 80 Z" fill="#3E72B6" stroke="' + INK + '" stroke-width="' + W + '" stroke-linejoin="round"/>' +
+        '<path d="M60 70 Q120 58 180 70 Q186 78 176 81 L64 81 Q54 78 60 70 Z" fill="#2F5C97" stroke="' + INK + '" stroke-width="' + W + '" stroke-linejoin="round"/>' +
+        '<circle cx="120" cy="40" r="6" fill="#FFDD00" stroke="' + INK + '" stroke-width="3"/>' +
+        '<circle cx="120" cy="57" r="8.5" fill="#FFDD00" stroke="' + INK + '" stroke-width="3"/>' +
+        '<path d="M120 52.5 v9 M115.5 57 h9" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>';
+    }
+    if (id === 'change') {
+      return '<path d="M160 72 Q196 78 192 114 Q190 142 166 142 Q178 116 162 96 Z" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="' + W + '" stroke-linejoin="round"/>' +
+        '<circle cx="159" cy="78" r="8" fill="#FFDD00" stroke="' + INK + '" stroke-width="' + W + '"/>' +
+        '<path d="M76 88 Q74 40 120 38 Q166 40 164 88 Q150 64 120 64 Q90 64 76 88 Z" fill="' + c.hair + '" stroke="' + INK + '" stroke-width="' + W + '" stroke-linejoin="round"/>';
+    }
+    if (id === 'tumbler') {
+      return '<path d="M72 76 Q74 24 120 24 Q166 24 168 76 Z" fill="#5B9E6E" stroke="' + INK + '" stroke-width="' + W + '" stroke-linejoin="round"/>' +
+        '<rect x="68" y="60" width="104" height="22" rx="11" fill="#7DBC8E" stroke="' + INK + '" stroke-width="' + W + '"/>' +
+        '<path d="M92 64 v14 M108 64 v14 M132 64 v14 M148 64 v14" stroke="' + INK + '" stroke-opacity=".22" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<circle cx="120" cy="25" r="7" fill="#FFF9E6" stroke="' + INK + '" stroke-width="' + W + '"/>';
+    }
+    return '';
+  }
+
+  function extraFor(id) {
+    if (id === 'elder') {
+      return '<g fill="rgba(255,255,255,.30)" stroke="#6B5231" stroke-width="3.6">' +
+        '<circle cx="101" cy="90" r="17"/><circle cx="139" cy="90" r="17"/>' +
+        '<path d="M118 90 H122" fill="none"/>' +
+        '<path d="M84 88 L76 86 M156 88 L164 86" fill="none" stroke-linecap="round"/>' +
+        '</g>';
+    }
+    return '';
+  }
+
+  function charSvg(id, mood) {
+    var c = CHARS[id];
+    var W = 4.2;
+    var happy = (mood === 'happy');
+    var noBrows = (id === 'waiting' || id === 'tumbler');
+    var brows = '', eyes = '', mouth = '', marks = '';
+    var dotEyes = '<circle cx="101" cy="90" r="5.8" fill="' + INK + '"/><circle cx="103.4" cy="87.6" r="2" fill="#FFFFFF"/>' +
+      '<circle cx="139" cy="90" r="5.8" fill="' + INK + '"/><circle cx="141.4" cy="87.6" r="2" fill="#FFFFFF"/>';
+
+    if (mood === 'happy') {
+      eyes = '<path d="M94 92 q8 -12 16 0" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>' +
+        '<path d="M130 92 q8 -12 16 0" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>';
+      mouth = '<path d="M100 104 q20 27 40 0 q-20 6 -40 0z" fill="#8E2E28" stroke="' + INK + '" stroke-width="' + W + '" stroke-linejoin="round"/>' +
+        '<path d="M111 118 q9 8 18 0 q-9 -4 -18 0z" fill="#FF9A9A"/>';
+      marks = '<g class="spark">' +
+        '<path d="M36 52 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#FFDD00" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+        '<path d="M198 40 l3.4 8 8 3.4 -8 3.4 -3.4 8 -3.4 -8 -8 -3.4 8 -3.4z" fill="#FFDD00" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+        '<path d="M204 118 c-8 -7 -14 -12 -14 -19 a7 7 0 0 1 14 -2 a7 7 0 0 1 14 2 c0 7 -6 12 -14 19z" fill="#FF7B7B" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+        '</g>';
+    } else if (mood === 'worried') {
+      brows = '<path d="M90 73 q10 -4 19 2" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>' +
+        '<path d="M131 75 q10 -6 19 -2" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>';
+      eyes = dotEyes;
+      mouth = '<path d="M104 113 q8 -6 16 0 q8 6 16 0" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>';
+    } else if (mood === 'neutral') {
+      eyes = dotEyes;
+      mouth = '<path d="M109 113 q11 -4 22 0" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>';
+    } else if (mood === 'upset') {
+      brows = '<path d="M90 75 l19 7" stroke="' + INK + '" stroke-width="' + (W + 0.3) + '" stroke-linecap="round"/>' +
+        '<path d="M150 75 l-19 7" stroke="' + INK + '" stroke-width="' + (W + 0.3) + '" stroke-linecap="round"/>';
+      eyes = dotEyes;
+      mouth = '<path d="M107 118 q13 -12 26 0" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>';
+    } else if (mood === 'anxious') {
+      brows = '<path d="M90 73 q10 -4 19 2" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>' +
+        '<path d="M131 75 q10 -6 19 -2" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>';
+      eyes = dotEyes;
+      mouth = '<ellipse cx="120" cy="113" rx="7" ry="6" fill="#8E2E28" stroke="' + INK + '" stroke-width="' + W + '"/>';
+      marks = '<path d="M180 52 q10 14 0 21 q-10 -7 0 -21z" fill="#7FC8F8" stroke="' + INK + '" stroke-width="3.2" stroke-linejoin="round"/>';
+    } else if (mood === 'flustered') {
+      brows = '<path d="M90 71 q10 -6 19 0" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>' +
+        '<path d="M131 71 q10 -6 19 0" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>';
+      eyes = '<circle cx="101" cy="90" r="6.6" fill="' + INK + '"/><circle cx="103.8" cy="87.2" r="2.3" fill="#FFFFFF"/>' +
+        '<circle cx="139" cy="90" r="6.6" fill="' + INK + '"/><circle cx="141.8" cy="87.2" r="2.3" fill="#FFFFFF"/>';
+      mouth = '<path d="M108 108 q12 12 24 0 q-12 7 -24 0z" fill="#8E2E28" stroke="' + INK + '" stroke-width="' + W + '" stroke-linejoin="round"/>';
+      marks = '<path d="M198 54 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#FFDD00" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
+    } else if (mood === 'confused') {
+      brows = '<path d="M90 74 q10 -5 19 1" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>' +
+        '<path d="M131 70 q10 -7 19 -1" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>';
+      eyes = dotEyes;
+      mouth = '<circle cx="120" cy="113" r="6" fill="#8E2E28" stroke="' + INK + '" stroke-width="' + W + '"/>';
+      marks = '<text x="186" y="68" font-family="Jua, Pretendard, sans-serif" font-size="42" fill="' + INK + '">?</text>';
+    } else if (mood === 'soft') {
+      brows = '<path d="M90 74 q10 -5 19 0" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>' +
+        '<path d="M131 74 q10 -5 19 0" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>';
+      eyes = dotEyes;
+      mouth = '<path d="M109 111 q11 7 22 0" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>';
+    } else {
+      eyes = dotEyes;
+      mouth = '<path d="M111 111 q9 6 18 0" fill="none" stroke="' + INK + '" stroke-width="' + W + '" stroke-linecap="round"/>';
+    }
+    if (noBrows) brows = '';
+
+    return '<svg viewBox="0 0 240 200" role="img" aria-label="' + c.label + ' 표정 그림" xmlns="http://www.w3.org/2000/svg">' +
+      '<circle cx="120" cy="96" r="84" fill="#FFF3BF"/>' +
+      '<circle cx="120" cy="96" r="84" fill="none" stroke="#FFD400" stroke-width="3.5" stroke-dasharray="2 10" stroke-linecap="round" opacity=".9"/>' +
+      marks +
+      '<path d="M48 200 Q48 156 86 144 Q102 138 120 138 Q138 138 154 144 Q192 156 192 200 Z" fill="' + c.shirt + '" stroke="' + INK + '" stroke-width="' + W + '" stroke-linejoin="round"/>' +
+      '<rect x="106" y="120" width="28" height="28" rx="12" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="' + W + '"/>' +
+      '<path d="M103 144 L120 166 L137 144 Z" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="3.4" stroke-linejoin="round"/>' +
+      '<circle cx="76" cy="94" r="10" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="' + W + '"/>' +
+      '<circle cx="164" cy="94" r="10" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="' + W + '"/>' +
+      '<ellipse cx="120" cy="88" rx="45" ry="46" fill="' + c.skin + '" stroke="' + INK + '" stroke-width="' + W + '"/>' +
+      hairFor(id, c) +
+      extraFor(id) +
+      '<ellipse cx="88" cy="107" rx="9" ry="5.5" fill="#FF8E8E" opacity="' + (happy ? '.8' : '.5') + '"/>' +
+      '<ellipse cx="152" cy="107" rx="9" ry="5.5" fill="#FF8E8E" opacity="' + (happy ? '.8' : '.5') + '"/>' +
+      brows + eyes + mouth +
+      '</svg>';
+  }
+
+  /* ---------------- little scenario props ---------------- */
+  function propSvg(kind) {
+    var head = '<svg viewBox="0 0 48 48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">';
+    if (kind === 'kiosk') {
+      return head +
+        '<rect x="13" y="4" width="22" height="34" rx="4" fill="#FFFDF7" stroke="' + INK + '" stroke-width="3"/>' +
+        '<rect x="17" y="8" width="14" height="11" rx="1.6" fill="#BFE6FF" stroke="' + INK + '" stroke-width="2.2"/>' +
+        '<circle cx="19.5" cy="24.5" r="2.1" fill="#FFDD00" stroke="' + INK + '" stroke-width="1.8"/>' +
+        '<circle cx="24" cy="24.5" r="2.1" fill="#FFDD00" stroke="' + INK + '" stroke-width="1.8"/>' +
+        '<circle cx="28.5" cy="24.5" r="2.1" fill="#FFDD00" stroke="' + INK + '" stroke-width="1.8"/>' +
+        '<rect x="18" y="30" width="12" height="4" rx="1.5" fill="#E2D6B4" stroke="' + INK + '" stroke-width="1.8"/>' +
+        '<path d="M24 38 v5 M16 44 h16" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+        '</svg>';
+    }
+    if (kind === 'cup') {
+      return head +
+        '<path d="M11 17 h21 l-2.7 20.5 a4 4 0 0 1 -4 3.5 h-7.6 a4 4 0 0 1 -4 -3.5z" fill="#FFFDF7" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+        '<rect x="12.2" y="23" width="18.6" height="7" fill="#FFDD00" stroke="' + INK + '" stroke-width="2.4"/>' +
+        '<path d="M17 12 q3 -3.5 0 -7 M25 12 q3 -3.5 0 -7" fill="none" stroke="' + INK + '" stroke-width="2.8" stroke-linecap="round"/>' +
+        '</svg>';
+    }
+    if (kind === 'clock') {
+      return head +
+        '<circle cx="24" cy="27" r="15" fill="#FFFDF7" stroke="' + INK + '" stroke-width="3"/>' +
+        '<path d="M24 18 v9 l6 4" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M18 6 h12 M24 6 v6 M35 10 l3 -3" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+        '</svg>';
+    }
+    if (kind === 'swap') {
+      return head +
+        '<path d="M8 15 h16 l-2.2 15 a3.2 3.2 0 0 1 -3.1 2.7 h-5.4 a3.2 3.2 0 0 1 -3.1 -2.7z" fill="#BFE6FF" stroke="' + INK + '" stroke-width="2.8" stroke-linejoin="round"/>' +
+        '<path d="M21 22 h16 l-2.2 15 a3.2 3.2 0 0 1 -3.1 2.7 h-5.4 a3.2 3.2 0 0 1 -3.1 -2.7z" fill="#FFB199" stroke="' + INK + '" stroke-width="2.8" stroke-linejoin="round"/>' +
+        '<path d="M29 13 q4.5 -4.5 9 0 M38 13 l-2.6 -2.6 M38 13 l-2.6 2.6" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>';
+    }
+    if (kind === 'tumbler') {
+      return head +
+        '<path d="M14 12 h17 l-2.5 27.5 a3.6 3.6 0 0 1 -3.6 3.2 h-4.8 a3.6 3.6 0 0 1 -3.6 -3.2z" fill="#9BC48B" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+        '<rect x="12" y="7" width="21" height="7" rx="3.5" fill="#FFFDF7" stroke="' + INK + '" stroke-width="3"/>' +
+        '<path d="M17 25 h11" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"/>' +
+        '<rect x="29" y="27" width="13" height="10" rx="2.4" fill="#FFDD00" stroke="' + INK + '" stroke-width="2.4"/>' +
+        '<path d="M32 32 h7" stroke="' + INK + '" stroke-width="2" stroke-dasharray="2 2"/>' +
+        '</svg>';
+    }
+    return '';
+  }
+
+  /* ---------------- small icons ---------------- */
+  var STAMP_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
+    '<circle cx="12" cy="12" r="10.5" fill="#FFDD00" stroke="#231F1A" stroke-width="2.2"/>' +
+    '<path d="M12 17.4c-3.1-2.1-5.2-4-5.2-6.1a2.9 2.9 0 0 1 5.2-1.6 2.9 2.9 0 0 1 5.2 1.6c0 2.1-2.1 4-5.2 6.1z" fill="#231F1A"/>' +
+    '</svg>';
+  var ICON_MISS = '<svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
+    '<circle cx="12" cy="12" r="10.5" fill="#F3ECDA" stroke="#B9AC8E" stroke-width="2.2" stroke-dasharray="2.5 3.5"/>' +
+    '<path d="M8 12 h8" stroke="#A79B82" stroke-width="2.4" stroke-linecap="round"/>' +
+    '</svg>';
+  var ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
+    '<circle cx="12" cy="12" r="11" fill="#1E7B45"/>' +
+    '<path d="M7 12.4 l3.2 3.2 6.4 -7" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg>';
+  var ICON_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
+    '<circle cx="12" cy="12" r="11" fill="#FFDD00" stroke="#231F1A" stroke-width="2"/>' +
+    '<path d="M12 17.4c-3.1-2.1-5.2-4-5.2-6.1a2.9 2.9 0 0 1 5.2-1.6 2.9 2.9 0 0 1 5.2 1.6c0 2.1-2.1 4-5.2 6.1z" fill="#231F1A"/>' +
+    '</svg>';
+  var ICON_CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
+    '<circle cx="12" cy="13" r="8.5" fill="#FFFDF7" stroke="#A8321F" stroke-width="2.4"/>' +
+    '<path d="M12 8.6 v4.8 l3.2 2.1" fill="none" stroke="#A8321F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M9.5 2.4 h5" stroke="#A8321F" stroke-width="2.4" stroke-linecap="round"/>' +
+    '</svg>';
+
+  /* ---------------- dom refs ---------------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var screens = { start: $('screenStart'), game: $('screenGame'), result: $('screenResult') };
+  var btnStart = $('btnStart'), startBest = $('startBest');
+  var roundNow = $('roundNow'), timerBox = $('timerBox'), timerNum = $('timerNum');
+  var timeTrack = $('timeTrack'), timeFill = $('timeFill');
+  var stampsEl = $('stamps'), gaugeNum = $('gaugeNum'), gaugeFill = $('gaugeFill');
+  var propEl = $('prop'), whoEl = $('who'), lineEl = $('line'), avatarEl = $('avatar');
+  var askEl = $('ask'), optionsEl = $('options'), feedbackEl = $('feedback');
+  var resScore = $('resScore'), resRank = $('resRank'), resLine = $('resLine'), resBest = $('resBest');
+  var resStampCount = $('resStampCount'), sumGrid = $('sumGrid'), reviewTitle = $('reviewTitle'), reviewList = $('reviewList');
+  var btnRetry = $('btnRetry'), btnHome = $('btnHome');
+
+  /* ---------------- state ---------------- */
+  var state = { i: 0, correct: 0, phase: 'idle', log: [], orders: [] };
+  var timerRaf = null, tEnd = 0, tLeft = PER_Q;
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  var RANKS = [
+    { min: 6, title: '친절왕 바리스타', line: '6가지 상황 모두 완벽한 응대! 오늘 매장의 친절 지킴이예요.' },
+    { min: 5, title: '다정한 응대 달인', line: '거의 모든 상황을 따뜻하게 응대했어요. 놓친 하나만 복습해 볼까요?' },
+    { min: 4, title: '따뜻한 바리스타', line: '좋은 응대가 빛났어요! 복습 카드로 나머지를 채워 보세요.' },
+    { min: 3, title: '친절 성장 중', line: '절반은 완벽했어요. 복습 카드만 한 번 더 보면 금방 익숙해져요.' },
+    { min: 0, title: '마음 다잡고 한 번 더!', line: '괜찮아요, 복습 카드를 보고 다시 도전해 봐요!' }
+  ];
+
+  /* ---------------- screens ---------------- */
+  function showScreen(name) {
+    var ids = ['start', 'game', 'result'];
+    ids.forEach(function (k) { screens[k].classList.toggle('active', k === name); });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- HUD ---------------- */
+  function buildStamps() {
+    stampsEl.innerHTML = '';
+    for (var i = 0; i < TOTAL_Q; i++) {
+      var s = document.createElement('span');
+      s.className = 'stamp' + (i === 0 ? ' current' : '');
+      s.textContent = String(i + 1);
+      s.setAttribute('aria-label', (i + 1) + '번 도장 기다리는 중');
+      stampsEl.appendChild(s);
+    }
+  }
+
+  function setStamp(i, kind) {
+    var kids = stampsEl.children;
+    for (var k = 0; k < kids.length; k++) {
+      var s = kids[k];
+      if (k === i) {
+        s.className = 'stamp ' + kind + ' pop';
+        s.innerHTML = (kind === 'done') ? STAMP_HEART : '<span class="miss-dash">–</span>';
+        s.setAttribute('aria-label', (i + 1) + '번 도장 ' + (kind === 'done' ? '성공' : '아쉬움'));
+      } else if (k === i + 1) {
+        s.classList.add('current');
+      }
+    }
+  }
+
+  function updateGauge() {
+    gaugeFill.style.width = (state.correct / TOTAL_Q * 100) + '%';
+    gaugeNum.textContent = state.correct + ' / ' + TOTAL_Q;
+  }
+
+  function updateTimerUI(sec) {
+    var clamped = Math.max(0, sec);
+    timerNum.textContent = String(Math.ceil(clamped));
+    timeFill.style.width = Math.min(100, clamped / PER_Q * 100) + '%';
+    var low = clamped <= 5;
+    timerBox.classList.toggle('low', low);
+    timeTrack.classList.toggle('low', low);
+  }
+
+  function stopTimer() {
+    if (timerRaf !== null) {
+      cancelAnimationFrame(timerRaf);
+      timerRaf = null;
+    }
+  }
+
+  function startTimer() {
+    stopTimer();
+    tLeft = PER_Q;
+    updateTimerUI(PER_Q);
+    tEnd = performance.now() + PER_Q * 1000;
+    timerRaf = requestAnimationFrame(function step(now) {
+      var remain = Math.max(0, tEnd - now) / 1000;
+      tLeft = remain;
+      updateTimerUI(remain);
+      if (remain <= 0) {
+        timerRaf = null;
+        onTimeout();
+        return;
+      }
+      timerRaf = requestAnimationFrame(step);
+    });
+  }
+
+  /* ---------------- question flow ---------------- */
+  function renderQuestion(i) {
+    state.i = i;
+    state.phase = 'asking';
+    var q = QUIZ[i];
+    roundNow.textContent = String(i + 1);
+
+    avatarEl.className = 'avatar';
+    avatarEl.innerHTML = charSvg(q.avatar, q.startMood);
+    void avatarEl.offsetWidth;
+    avatarEl.classList.add('pop');
+
+    propEl.innerHTML = propSvg(q.prop);
+    whoEl.textContent = q.who;
+    lineEl.textContent = q.line;
+
+    var order = state.orders[i];
+    optionsEl.innerHTML = '';
+    for (var pos = 0; pos < order.length; pos++) {
+      (function (position) {
+        var oi = order[position];
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        b.dataset.pos = String(position);
+        var num = document.createElement('span');
+        num.className = 'opt-num';
+        num.textContent = String(position + 1);
+        var txt = document.createElement('span');
+        txt.className = 'opt-txt';
+        txt.textContent = q.options[oi].t;
+        b.appendChild(num);
+        b.appendChild(txt);
+        b.addEventListener('click', function () { onPick(position); });
+        optionsEl.appendChild(b);
+      })(pos);
+    }
+    optionsEl.hidden = false;
+    askEl.hidden = false;
+    feedbackEl.hidden = true;
+    feedbackEl.innerHTML = '';
+    updateTimerUI(PER_Q);
+    window.scrollTo(0, 0);
+    startTimer();
+  }
+
+  function onPick(pos) {
+    if (state.phase !== 'asking') return;
+    var q = QUIZ[state.i];
+    var oi = state.orders[state.i][pos];
+    var opt = q.options[oi];
+    finishAnswer({ ok: !!opt.ok, picked: opt.t, timeout: false });
+  }
+
+  function onTimeout() {
+    if (state.phase !== 'asking') return;
+    finishAnswer({ ok: false, picked: null, timeout: true });
+  }
+
+  function finishAnswer(res) {
+    if (state.phase !== 'asking') return;
+    state.phase = 'feedback';
+    stopTimer();
+    var i = state.i;
+    var q = QUIZ[i];
+    state.log[i] = { ok: res.ok, picked: res.picked, timeout: res.timeout };
+    if (res.ok) state.correct++;
+    setStamp(i, res.ok ? 'done' : 'miss');
+    updateGauge();
+
+    avatarEl.className = 'avatar';
+    avatarEl.innerHTML = charSvg(q.avatar, res.ok ? 'happy' : 'soft');
+    void avatarEl.offsetWidth;
+    avatarEl.classList.add('pop', res.ok ? 'happy' : 'soft');
+
+    buildFeedback(q, res);
+  }
+
+  function buildFeedback(q, res) {
+    var last = (state.i === QUIZ.length - 1);
+    var html = '';
+    if (res.ok) {
+      html += '<div class="fb-head"><span class="fb-badge ok">' + ICON_CHECK + '정답이에요!</span><span class="fb-note">친절 도장 쾅!</span></div>';
+    } else if (res.timeout) {
+      html += '<div class="fb-head"><span class="fb-badge miss">' + ICON_CLOCK + '시간 초과!</span><span class="fb-note">다음엔 더 빠르게!</span></div>';
+    } else {
+      html += '<div class="fb-head"><span class="fb-badge miss">' + ICON_HEART + '아쉬워요!</span><span class="fb-note">이렇게 응대해 보세요</span></div>';
+    }
+    if (!res.ok && res.picked) {
+      html += '<p class="fb-picked"><b>내가 고른 답</b>“' + res.picked + '”</p>';
+    }
+    html += '<div class="fb-best"><span class="fb-tag">' + (res.ok ? '이렇게 응대했어요' : '가장 좋은 응대') + '</span><p>“' + q.best + '”</p></div>';
+    html += '<div class="fb-why"><span class="fb-why-tag">왜 좋을까요?</span><p>' + q.why + '</p></div>';
+    html += '<button class="btn btn-primary btn-next" type="button" id="btnNext">' + (last ? '친절 지수 보기' : '다음 손님') + ' →</button>';
+    feedbackEl.innerHTML = html;
+    feedbackEl.hidden = false;
+    optionsEl.hidden = true;
+    askEl.hidden = true;
+    var nx = document.getElementById('btnNext');
+    if (nx) nx.addEventListener('click', nextQuestion);
+  }
+
+  function nextQuestion() {
+    if (state.phase !== 'feedback') return;
+    if (state.i + 1 < QUIZ.length) {
+      renderQuestion(state.i + 1);
+    } else {
+      showResult();
+    }
+  }
+
+  /* ---------------- result ---------------- */
+  function readBest() {
+    var v = 0;
+    try { v = parseInt(window.localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (e) { v = 0; }
+    return v;
+  }
+  function writeBest(v) {
+    try { window.localStorage.setItem(BEST_KEY, String(v)); } catch (e) {}
+  }
+
+  function refreshBestOnStart() {
+    var best = readBest();
+    if (best > 0) {
+      startBest.hidden = false;
+      startBest.innerHTML = '최고 친절 지수 <b>' + best + '점</b>';
+    } else {
+      startBest.hidden = true;
+    }
+  }
+
+  function showResult() {
+    stopTimer();
+    state.phase = 'result';
+    var c = state.correct;
+    var score = Math.round(c / TOTAL_Q * 100);
+    resScore.textContent = String(score);
+    var rank = RANKS[0];
+    for (var r = 0; r < RANKS.length; r++) {
+      if (c >= RANKS[r].min) { rank = RANKS[r]; break; }
+    }
+    resRank.textContent = rank.title;
+    resLine.textContent = rank.line;
+    resStampCount.textContent = c + ' / ' + TOTAL_Q;
+
+    var best = readBest();
+    var newBest = false;
+    if (score > best) { best = score; newBest = true; writeBest(best); }
+    resBest.textContent = best > 0
+      ? (newBest ? '새 최고 기록! 최고 친절 지수 ' + best + '점' : '최고 친절 지수 ' + best + '점')
+      : '첫 도전 완료!';
+
+    sumGrid.innerHTML = '';
+    QUIZ.forEach(function (q, i) {
+      var ok = !!(state.log[i] && state.log[i].ok);
+      var cell = document.createElement('div');
+      cell.className = 'sum-cell ' + (ok ? 'done' : 'miss');
+      cell.setAttribute('aria-label', q.label + (ok ? ' 성공' : ' 복습 필요'));
+      var ico = document.createElement('span');
+      ico.className = 'sum-ico';
+      ico.innerHTML = ok ? STAMP_HEART : ICON_MISS;
+      var lab = document.createElement('span');
+      lab.className = 'sum-label';
+      lab.textContent = q.label;
+      cell.appendChild(ico);
+      cell.appendChild(lab);
+      sumGrid.appendChild(cell);
+    });
+
+    var misses = [];
+    state.log.forEach(function (l, i) { if (!l || !l.ok) misses.push(i); });
+    if (misses.length === 0) {
+      reviewTitle.textContent = '복습 카드';
+      reviewList.innerHTML = '<div class="rev-perfect"><b>복습할 오답이 없어요!</b>6가지 상황 모두 친절하게 응대했어요.</div>';
+    } else {
+      reviewTitle.textContent = '오답 복습 카드 (' + misses.length + ')';
+      reviewList.innerHTML = misses.map(function (i) {
+        var q = QUIZ[i];
+        return '<article class="rev-card">' +
+          '<div class="rev-top"><span class="rev-num">상황 ' + (i + 1) + '</span><span class="rev-tag">' + q.label + '</span></div>' +
+          '<p class="rev-quote">“' + q.line + '”</p>' +
+          '<div class="rev-best"><span>이렇게 응대해 보세요</span><p>“' + q.best + '”</p></div>' +
+          '<p class="rev-why">' + q.why + '</p>' +
+          '</article>';
+      }).join('');
+    }
+
+    showScreen('result');
+    refreshBestOnStart();
+  }
+
+  /* ---------------- game start / bindings ---------------- */
+  function startGame() {
+    state = {
+      i: 0,
+      correct: 0,
+      phase: 'idle',
+      log: [],
+      orders: QUIZ.map(function () { return shuffle([0, 1, 2, 3]); })
+    };
+    buildStamps();
+    updateGauge();
+    showScreen('game');
+    renderQuestion(0);
+  }
+
+  btnStart.addEventListener('click', startGame);
+  btnRetry.addEventListener('click', startGame);
+  btnHome.addEventListener('click', function () {
+    stopTimer();
+    showScreen('start');
+  });
+
+  refreshBestOnStart();
+})();
+</script>
+</body>
+</html>
